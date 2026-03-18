@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.IstoricPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Istoric Pontaj">
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Filtre -->
+        <Border Grid.Row="0" Margin="0" Padding="15">
+            <VerticalStackLayout Spacing="8">
+                <Picker ItemsSource="{Binding Angajati}"
+                        SelectedItem="{Binding AngajatFiltru}"
+                        ItemDisplayBinding="{Binding NumeComplet}"
+                        Title="Toți angajații" />
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Grid.Column="0" Date="{Binding DataStart}" Format="dd/MM/yy" />
+                    <DatePicker Grid.Column="1" Date="{Binding DataEnd}" Format="dd/MM/yy" />
+                </Grid>
+
+                <Button Text="Filtreaza" Command="{Binding FiltreazaCommand}"
+                        BackgroundColor="#1E3A5F" TextColor="White" CornerRadius="8" />
+
+                <!-- Totale -->
+                <Grid ColumnSpacing="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Text="{Binding TotalZile, StringFormat='Zile: {0}'}"
+                           HorizontalOptions="Center" FontAttributes="Bold" FontSize="13" />
+                    <Label Grid.Column="1" Text="{Binding TotalOre, StringFormat='Ore: {0}h'}"
+                           HorizontalOptions="Center" FontAttributes="Bold" FontSize="13" TextColor="#1E3A5F" />
+                    <Label Grid.Column="2" Text="{Binding TotalOreSuplimentare, StringFormat='+{0}h extra'}"
+                           HorizontalOptions="Center" FontAttributes="Bold" FontSize="13" TextColor="#E65100" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lista Pontaje -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Pontaje}"
+                        EmptyView="Nu exista pontaje pentru criteriile selectate.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Șterge" BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StergePontajCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Margin="10,5" Padding="12">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding Data, StringFormat='{0:dd.MM.yyyy}'}"
+                                       FontAttributes="Bold" TextColor="#1E3A5F" FontSize="15"
+                                       HorizontalOptions="Center" VerticalOptions="Center" />
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding NumeAngajat}" FontAttributes="Bold" />
+                                    <Label Text="{Binding TipZi}" TextColor="#888" FontSize="12" />
+                                    <Label Text="{Binding Observatii}" TextColor="#888"
+                                           FontSize="11" IsVisible="{Binding Observatii, Converter={StaticResource StringToBoolConverter}}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" HorizontalOptions="End" Spacing="2">
+                                    <Label Text="{Binding OreTotal, StringFormat='{0:F1}h'}"
+                                           FontAttributes="Bold" TextColor="#2E7D32" FontSize="16"
+                                           HorizontalOptions="End" />
+                                    <Label Text="{Binding OraIntrare, StringFormat='{0:hh\\:mm}'}"
+                                           TextColor="#888" FontSize="11" HorizontalOptions="End" />
+                                    <Label Text="{Binding OraIesire, StringFormat='{0:hh\\:mm}'}"
+                                           TextColor="#888" FontSize="11" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#1E3A5F" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

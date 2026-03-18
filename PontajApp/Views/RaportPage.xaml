@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.RaportPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Raport Lunar">
+
+    <Grid RowDefinitions="Auto, *" Padding="8" >
+        
+        <!-- Controale raport -->
+        <Border Grid.Row="0" Margin="8" Padding="16">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnSpacing="10" ColumnDefinitions="*,*">
+                    <Picker Grid.Column="0" ItemsSource="{Binding Luni}"
+                            SelectedItem="{Binding LunaSelectata}" Title="Luna" />
+                    <Picker Grid.Column="1" ItemsSource="{Binding Ani}"
+                            SelectedItem="{Binding AnSelectat}" Title="Anul" />
+                </Grid>
+
+                <Button Text="Genereaza Raportul" Command="{Binding GenereazaRaportCommand}"
+                        BackgroundColor="#6A1B9A" TextColor="White" CornerRadius="8"
+                        IsEnabled="{Binding IsNotBusy}" />
+
+                <Border BackgroundColor="#F3E5F5" Padding="10"
+                       IsVisible="{Binding LunaNume, Converter={StaticResource StringToBoolConverter}}">
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Grid.Column="0"
+                               Text="{Binding LunaNume, StringFormat='Luna: {0}'}"
+                               FontAttributes="Bold" TextColor="#6A1B9A" />
+                        <Label Grid.Column="1"
+                               Text="{Binding TotalOreEchipa, StringFormat='Total echipa: {0}h'}"
+                               FontAttributes="Bold" TextColor="#6A1B9A" HorizontalOptions="End" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Tabel raport -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Raport}"
+                        EmptyView="Generati un raport pentru a vedea datele.">
+            <CollectionView.Header>
+                <Grid BackgroundColor="#6A1B9A" Padding="12,8" ColumnSpacing="5" ColumnDefinitions="2*, *, *, *,*">
+                    <Label Grid.Column="0" Text="Angajat" TextColor="White" FontAttributes="Bold" FontSize="12" />
+                    <Label Grid.Column="1" Text="Zile" TextColor="White" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="2" Text="Ore" TextColor="White" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="3" Text="+Ore" TextColor="White" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="4" Text="%" TextColor="White" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" />
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12,8" ColumnSpacing="5" ColumnDefinitions="2*, *, *, *,*">
+                        <VerticalStackLayout Grid.Column="0" Spacing="1">
+                            <Label Text="{Binding NumeAngajat}" FontAttributes="Bold" FontSize="13" />
+                            <Label Text="{Binding Departament}" TextColor="#888" FontSize="11" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding ZileLucrate}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="{Binding TotalOre, StringFormat='{0}h'}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#2E7D32" FontAttributes="Bold" />
+                        <Label Grid.Column="3" Text="{Binding OreSuplimentare, StringFormat='+{0}h'}" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#E65100" />
+                        <Label Grid.Column="4" Text="{Binding ProcentPrezenta, StringFormat='{0}%'}" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           Color="#6A1B9A" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

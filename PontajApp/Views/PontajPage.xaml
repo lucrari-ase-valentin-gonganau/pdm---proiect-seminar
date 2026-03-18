@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.PontajPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             Title="Inregistrare Pontaj">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Pontaj Zi" FontSize="22" FontAttributes="Bold" TextColor="#1E3A5F" />
+
+            <Border Padding="15">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Angajat" FontAttributes="Bold" TextColor="#555" />
+                    <Picker ItemsSource="{Binding Angajati}"
+                            SelectedItem="{Binding AngajatSelectat}"
+                            ItemDisplayBinding="{Binding NumeComplet}"
+                            Title="Selectati angajatul" />
+
+                    <Label Text="Data" FontAttributes="Bold" TextColor="#555" />
+                    <DatePicker Date="{Binding DataSelectata}"
+                                MaximumDate="{x:Static sys:DateTime.Today}"
+                                Format="dd/MM/yyyy" />
+
+                    <Label Text="Tip zi" FontAttributes="Bold" TextColor="#555" />
+                    <Picker ItemsSource="{Binding TipuriZi}"
+                            SelectedItem="{Binding TipZiSelectat}" />
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Ora intrare" FontAttributes="Bold" TextColor="#555" />
+                            <TimePicker Time="{Binding OraIntrare}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Ora ieșire" FontAttributes="Bold" TextColor="#555" />
+                            <TimePicker Time="{Binding OraIesire}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Ore calculate -->
+                    <Border BackgroundColor="#E8F4FD"  Padding="12">
+                        <Label Text="{Binding OreCalculate, StringFormat='Total ore lucrate: {0:F1}h'}"
+                               FontAttributes="Bold" TextColor="#1E3A5F" HorizontalOptions="Center" />
+                    </Border>
+
+                    <Label Text="Observatii" FontAttributes="Bold" TextColor="#555" />
+                    <Editor Text="{Binding Observatii}"
+                            Placeholder="Mentiuni optionale..."
+                            HeightRequest="80" />
+
+                    <Button Text="Salveaza Pontaj"
+                            Command="{Binding SalveazaPontajCommand}"
+                            BackgroundColor="#1E3A5F" TextColor="White" CornerRadius="8"
+                            IsEnabled="{Binding IsNotBusy}" />
+
+                    <Button Text="Seteaza Ora Actuala"
+                            Command="{Binding SetOraAcumCommand}"
+                            BackgroundColor="#78909C" TextColor="White" CornerRadius="8" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                       Color="#1E3A5F" />
+
+                    <Frame BackgroundColor="#E8F8F0" CornerRadius="8" Padding="12"
+                           IsVisible="{Binding MesajStatus, Converter={StaticResource StringToBoolConverter}}">
+                        <Label Text="{Binding MesajStatus}" TextColor="#2E7D32"
+                               FontAttributes="Bold" HorizontalOptions="Center" />
+                    </Frame>
+
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

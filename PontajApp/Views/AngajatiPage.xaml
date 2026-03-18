@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.AngajatiPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Angajati">
+
+    <Grid>
+        <!-- Lista angajati -->
+        <Grid RowSpacing="0"
+              IsVisible="{Binding EsteFormularVizibil, Converter={StaticResource InverseBoolConverter}}"
+              RowDefinitions="Auto, *"
+              >
+
+            <Button Grid.Row="0" Text="Adauga un angajat" Command="{Binding AdaugaAngajatCommand}"
+                    BackgroundColor="#1E3A5F" TextColor="White" Margin="15,10" CornerRadius="8" />
+
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Angajati}"
+                            EmptyView="Nu exista angajati inregistrati.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Editează" BackgroundColor="#1565C0"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditeazaAngajatCommand}"
+                                               CommandParameter="{Binding .}" />
+                                    <SwipeItem Text="Șterge" BackgroundColor="Red"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.StergeAngajatCommand}"
+                                               CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Border Margin="10,5"  Padding="15">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Frame Grid.Column="0" BackgroundColor="#1E3A5F" CornerRadius="25"
+                                           WidthRequest="50" HeightRequest="50" Padding="0">
+                                        <Label Text="{Binding Prenume, Converter={StaticResource InitialaConverter}}"
+                                               TextColor="White" FontSize="20" FontAttributes="Bold"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Frame>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                        <Label Text="{Binding NumeComplet}" FontAttributes="Bold" FontSize="15" />
+                                        <Label Text="{Binding Functie}" TextColor="#666" FontSize="13" />
+                                        <Label Text="{Binding Departament}" TextColor="#1E3A5F" FontSize="12" />
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="2"
+                                           Text="{Binding EsteActiv, Converter={StaticResource BoolToStatusConverter}}"
+                                           VerticalOptions="Center" FontSize="12" />
+                                </Grid>
+                            </Border>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- Formular Angajat -->
+        <ScrollView IsVisible="{Binding EsteFormularVizibil}">
+            <VerticalStackLayout Padding="20" Spacing="12">
+                <Label Text="{Binding TitluFormular}" FontSize="20" FontAttributes="Bold" TextColor="#1E3A5F" />
+
+                <Label Text="Prenume *" FontAttributes="Bold" />
+                <Entry Text="{Binding AngajatForm.Prenume}" Placeholder="Prenume" />
+
+                <Label Text="Nume *" FontAttributes="Bold" />
+                <Entry Text="{Binding AngajatForm.Nume}" Placeholder="Nume de familie" />
+
+                <Label Text="Email" FontAttributes="Bold" />
+                <Entry Text="{Binding AngajatForm.Email}" Placeholder="email@firma.ro"
+                       Keyboard="Email" />
+
+                <Label Text="Functie" FontAttributes="Bold" />
+                <Entry Text="{Binding AngajatForm.Functie}" Placeholder="Functia care o detine" />
+
+                <Label Text="Departament" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Departamente}"
+                        SelectedItem="{Binding AngajatForm.Departament}" />
+
+                <Label Text="Data Angajare" FontAttributes="Bold" />
+                <DatePicker Date="{Binding AngajatForm.DataAngajare}" Format="dd/MM/yyyy" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Switch IsToggled="{Binding AngajatForm.EsteActiv}" />
+                    <Label Text="Este Activ" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Grid ColumnSpacing="10" ColumnDefinitions="*,*">
+                    <Button Grid.Column="0" Text="Anuleaza" Command="{Binding AnuleazaFormularCommand}"
+                            BackgroundColor="#9E9E9E" TextColor="White" CornerRadius="8" />
+                    <Button Grid.Column="1" Text="Salveaza" Command="{Binding SalveazaAngajatCommand}"
+                            BackgroundColor="#1E3A5F" TextColor="White" CornerRadius="8" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

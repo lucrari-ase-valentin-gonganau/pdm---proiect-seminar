@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.LoginPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="#1E3A5F" Padding="30" RowDefinitions="*, Auto, *">
+        <VerticalStackLayout Grid.Row="1" Spacing="20">
+            <Label Text="🕐" FontSize="60" HorizontalOptions="Center" />
+            <Label Text="SISTEM PONTAJ" FontSize="28" FontAttributes="Bold"
+                   TextColor="White" HorizontalOptions="Center" />
+            <Label Text="Gestionare prezenta"
+                   TextColor="#B0C4DE" HorizontalOptions="Center" />
+
+            <Border BackgroundColor="White" Padding="25" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="15">
+      
+                    <Label Text="Utilizator" FontAttributes="Bold" TextColor="#555" />
+                    <Entry Text="{Binding Utilizator}" Placeholder="admin"
+                           BackgroundColor="#F5F5F5" />
+
+                    <Label Text="Angajat" FontAttributes="Bold" TextColor="#555" />
+                    <Picker ItemsSource="{Binding Angajati}"
+                            SelectedItem="{Binding AngajatSelectat}"
+                            ItemDisplayBinding="{Binding NumeComplet}"
+                            Title="Selectați angajatul"
+                            BackgroundColor="#F5F5F5" />
+
+                    <Label Text="{Binding EroareLogin}" TextColor="Red"
+                           IsVisible="{Binding EroareLogin, Converter={StaticResource StringToBoolConverter}}" />
+
+                    <Button Text="Conectare"
+                            Command="{Binding LoginCommand}"
+                            BackgroundColor="#1E3A5F"
+                            TextColor="White"
+                            CornerRadius="8"
+                            IsEnabled="{Binding IsNotBusy}" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="#1E3A5F" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

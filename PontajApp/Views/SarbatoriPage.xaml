@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.SarbatoriPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Sarbatori Legale">
+
+    <Grid Padding="8" RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Margin="0" Padding="15">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Sarbatori Legale in Romania" FontSize="17" FontAttributes="Bold" TextColor="#1E3A5F" />
+                <Label Text="Date preluate din API public (nager.at)" TextColor="#888" FontSize="12" />
+
+                <Grid ColumnSpacing="10" ColumnDefinitions="*, Auto">
+                    <Picker Grid.Column="0" ItemsSource="{Binding AniDisponibili}"
+                            SelectedItem="{Binding AnSelectat}" />
+                    <Button Grid.Column="1" Text="Incarca datele" Command="{Binding IncarcaSarbatoriCommand}"
+                            BackgroundColor="#E65100" TextColor="White" CornerRadius="8"
+                            IsEnabled="{Binding IsNotBusy}" />
+                </Grid>
+
+                <Label Text="{Binding StatusText}" TextColor="#555" FontSize="13" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                   Color="#E65100" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Sarbatori}"
+                        EmptyView="Apasati 'Incarca datele' pentru preluare date.">
+                    
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="12,8" Padding="12">
+                        <Grid ColumnSpacing="15" ColumnDefinitions="90,*">
+                            
+                            <Border Grid.Column="0" BackgroundColor="#FFF3E0"  Padding="5" StrokeShape="4">
+                                <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}"
+                                       TextColor="#E65100" FontAttributes="Bold"
+                                       HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="{Binding LocalName}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Name}" TextColor="#888" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

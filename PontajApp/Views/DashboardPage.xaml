@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="PontajApp.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:PontajApp.ViewModels"
+             x:DataType="viewmodels:DashboardViewModel"
+             Title="Dashboard">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <!-- Header -->
+            <Border BackgroundColor="#1E3A5F" Padding="20">
+                <Grid BackgroundColor="#1E3A5F">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <VerticalStackLayout>
+                        <Label Text="{Binding NumeAngajat, StringFormat='Bun venit, {0}!'}"
+                               TextColor="White" FontSize="18" FontAttributes="Bold" />
+                        <Label Text="{Binding DataOraText}" TextColor="#B0C4DE" FontSize="13" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Iesire" Command="{Binding LogoutCommand}"
+                            BackgroundColor="Transparent" TextColor="#B0C4DE" FontSize="12" />
+                </Grid>
+            </Border>
+
+            <!-- Status astazi -->
+            <Border Padding="15">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="STATUS AZI" FontSize="12" TextColor="#888" FontAttributes="Bold" />
+                    <Label Text="{Binding StatusPontajAzi}" FontSize="16"
+                           TextColor="{Binding StatusCuloare}" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Statistici -->
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" BackgroundColor="#E8F4FD"  Padding="15">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="3">
+                        <Label Text="👥" FontSize="28" HorizontalOptions="Center" />
+                        <Label Text="{Binding TotalAngajati}" FontSize="22" FontAttributes="Bold"
+                               TextColor="#1E3A5F" HorizontalOptions="Center" />
+                        <Label Text="Angajati" FontSize="11" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" BackgroundColor="#E8F8F0" Padding="15">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="3">
+                        <Label Text="✅" FontSize="28" HorizontalOptions="Center" />
+                        <Label Text="{Binding PontajeAzi}" FontSize="22" FontAttributes="Bold"
+                               TextColor="#1E3A5F" HorizontalOptions="Center" />
+                        <Label Text="Prezenti azi" FontSize="11" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" BackgroundColor="#FFF8E8"  Padding="15">
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="3">
+                        <Label Text="⏱" FontSize="28" HorizontalOptions="Center" />
+                        <Label Text="{Binding OreMedieLuna, StringFormat='{0}h'}" FontSize="22"
+                               FontAttributes="Bold" TextColor="#1E3A5F" HorizontalOptions="Center" />
+                        <Label Text="Ore medii/zi" FontSize="11" TextColor="#666" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Navigare rapida -->
+            <Label Text="ACTIUNI RAPIDE" FontSize="16" FontAttributes="Bold" TextColor="#888" />
+
+            <Grid ColumnSpacing="10" RowSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80" />
+                    <RowDefinition Height="80" />
+                    <RowDefinition Height="80" />
+                </Grid.RowDefinitions>
+
+                <Button Grid.Row="0" Grid.Column="0" Text="Pontaj Zi" Command="{Binding NavigatePontajCommand}"
+                        BackgroundColor="#1E3A5F" TextColor="White" CornerRadius="8" />
+                <Button Grid.Row="0" Grid.Column="1" Text="Istoric" Command="{Binding NavigateIstoricCommand}"
+                        BackgroundColor="#2E7D32" TextColor="White" CornerRadius="8" />
+                <Button Grid.Row="1" Grid.Column="0" Text="Angajati" Command="{Binding NavigateAngajatiCommand}"
+                        BackgroundColor="#1565C0" TextColor="White" CornerRadius="8" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Raport" Command="{Binding NavigateRaportCommand}"
+                        BackgroundColor="#6A1B9A" TextColor="White" CornerRadius="8" />
+                <Button Grid.Row="2" Grid.Column="0" Text="Sarbatori Legale" Command="{Binding NavigateSarbatoriCommand}"
+                        BackgroundColor="#E65100" TextColor="White" CornerRadius="8" />
+                <!-- <Button Grid.Row="2" Grid.Column="1" Text="Setari" Command="{Binding Naviga//teSetariCommand}"
+                        BackgroundColor="#16a085" TextColor="White" CornerRadius="8" />
+                -->
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
